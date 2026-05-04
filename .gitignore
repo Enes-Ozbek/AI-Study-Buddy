@@ -1,0 +1,33 @@
+# AI Study Buddy — Arduino Firmware
+
+# Build artifacts
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+build/
+
+# Arduino IDE
+*.ino.cpp
+*.ino.hex
+
+# IDE settings
+.vscode/
+.idea/
+*.code-workspace
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python temp files (from PDF extraction)
+*.pyc
+__pycache__/
+extract_pdf.py
+phase2_extracted.txt
+
+# Plan file (dev notes, not firmware)
+ai_study_buddy_code_plan.md

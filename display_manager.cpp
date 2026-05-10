@@ -13,13 +13,13 @@ DisplayManager::DisplayManager()
     , _env(nullptr)
     , _current_screen(SCREEN_MAIN)
     , _alert_active(false)
-    , _alert_message("")
     , _alert_blink(false)
     , _alert_blink_time(0)
     , _auto_rotate(true)
     , _auto_rotate_interval(10000)
     , _last_rotate_time(0)
 {
+    _alert_message[0] = '\0';
 }
 
 void DisplayManager::begin(Adafruit_SSD1306* display) {
@@ -43,7 +43,8 @@ void DisplayManager::nextScreen() {
 
 void DisplayManager::showAlert(const char* message) {
     _alert_active = true;
-    _alert_message = message;
+    strncpy(_alert_message, message, ALERT_MSG_MAX);
+    _alert_message[ALERT_MSG_MAX] = '\0';
     _alert_blink_time = millis();
     _alert_blink = true;
 }
@@ -156,7 +157,8 @@ void DisplayManager::_drawPomodoro() {
     // State badge (right-aligned)
     if (_pomo) {
         const char* state = _pomo->getStateName();
-        int16_t x = 128 - (strlen(state) * 6);  // 6px per char at size 1
+        int16_t x = 128 - (int16_t)(strlen(state) * 6);
+        if (x < 0) x = 0;
         _display->setCursor(x, 0);
         _display->print(state);
     }

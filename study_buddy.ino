@@ -126,7 +126,8 @@ void setup() {
     envSensor.begin(BME280_I2C_ADDR, &Wire);
 
     // ── I2S Microphone ───────────────────────────────────────────────────────
-    init_i2s_mic();
+    // Mic not initialized until voice assistant is implemented (TODO).
+    // Call init_i2s_mic() here when integrating Xiaozhi / push-to-talk.
 
     // ── I2S Amplifier ────────────────────────────────────────────────────────
     init_i2s_amp();

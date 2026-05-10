@@ -74,9 +74,11 @@ private:
     WeightSensor*      _weight;
     EnvironmentSensor* _env;
 
+    static const uint8_t ALERT_MSG_MAX = 21;  // max chars at text size 1 (128px / 6px)
+
     ScreenID       _current_screen;
     bool           _alert_active;
-    const char*    _alert_message;
+    char           _alert_message[ALERT_MSG_MAX + 1];
     bool           _alert_blink;         // Toggle for blinking effect
     unsigned long  _alert_blink_time;
 

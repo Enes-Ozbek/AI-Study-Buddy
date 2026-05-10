@@ -35,9 +35,13 @@ bool WeightSensor::begin(uint8_t dt_pin, uint8_t sck_pin) {
     // Tare with 10 averaged readings (pad should be empty at boot)
     _scale.tare(10);
 
-    // Default calibration factor — MUST be tuned per load cell
-    // To calibrate: place a known weight, read raw, compute factor
-    _scale.set_scale(420.0f);
+    // Load persisted calibration factor from NVS, fall back to default
+    _prefs.begin("weight", true);  // read-only namespace
+    float factor = _prefs.getFloat("cal_factor", 420.0f);
+    _prefs.end();
+    _scale.set_scale(factor);
+    Serial.printf("[WEIGHT] Calibration factor: %.2f %s\n",
+                  factor, (factor == 420.0f) ? "(default)" : "(saved)");
 
     _ready = true;
     _phone_present = false;
@@ -61,11 +65,15 @@ void WeightSensor::calibrate(float known_weight_grams) {
     float factor = raw / known_weight_grams;
     _scale.set_scale(factor);
 
+    _prefs.begin("weight", false);  // read-write namespace
+    _prefs.putFloat("cal_factor", factor);
+    _prefs.end();
+
     Serial.print("[WEIGHT] Calibrated. Factor = ");
     Serial.print(factor, 2);
     Serial.print(", verification: ");
     Serial.print(_scale.get_units(5), 1);
-    Serial.println(" g");
+    Serial.println(" g (saved to NVS)");
 }
 
 void WeightSensor::setThresholds(float low_grams, float high_grams) {

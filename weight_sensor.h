@@ -10,6 +10,7 @@
 
 #include <Arduino.h>
 #include <HX711.h>
+#include <Preferences.h>
 
 // Phone detection states
 enum PhoneState {
@@ -47,8 +48,9 @@ public:
     void     tare();
 
 private:
-    HX711    _scale;
-    bool     _ready;
+    HX711        _scale;
+    Preferences  _prefs;
+    bool         _ready;
 
     float    _current_weight;       // Latest weight reading (grams)
     float    _threshold_low;        // Below this = no phone
